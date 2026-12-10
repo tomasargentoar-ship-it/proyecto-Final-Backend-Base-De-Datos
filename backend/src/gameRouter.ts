@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { postGame , postAllGames , getAllGames , putGame , deleteGame } from "./gameControllers.js";
 import { registerUser , loginUser } from "./userControllers.js";
-import { authMiddleware } from "./authMiddleware.js";
+import { authMiddleware } from "./authMiddleware.js"
 
 const router = Router();
 

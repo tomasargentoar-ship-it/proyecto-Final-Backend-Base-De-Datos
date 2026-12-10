@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "dev": "tsx watch src/listen.ts",
+    "start": "tsx src/listen.ts"
+  },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.19",

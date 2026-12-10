@@ -15,7 +15,7 @@ export const postGame = async (req: Request, res: Response) => {
     catch(error){
 
         sendResponse(res,400,false,"Error creating game",null)
-
+        console.error(error)
     }
 }
 
@@ -32,6 +32,7 @@ export const postAllGames = async (req: Request, res: Response) => {
     catch(error){
 
         sendResponse(res,400,false,"Error creating games",null);
+        console.error(error)
 
     }
 
@@ -44,12 +45,13 @@ export const  getAllGames = async (req: Request, res: Response) => {
         const games = await GameModel.find();
 
         sendResponse(res,302,true,"Games are retrieved",games);
-
+        
     }
 
     catch(error){
         
         sendResponse(res,404,false,"Error retrieving games",null);
+        console.error(error)
 
     }
 
@@ -59,7 +61,7 @@ export const putGame = async (req: Request, res: Response) => {
 
     try{
 
-        const game =await GameModel.findByIdAndUpdate(req.params.id,req.body);
+        const game =await GameModel.findByIdAndUpdate(req.params.id,req.body,{new:true});
 
         sendResponse(res,202,true,"Game is updated",game);
 
@@ -68,6 +70,7 @@ export const putGame = async (req: Request, res: Response) => {
     catch(error){
         
         sendResponse(res,404,false,"Error updating game",null);
+        console.error(error)
 
     }
 
@@ -86,7 +89,8 @@ export const deleteGame = async (req: Request, res: Response) => {
     catch(error){
 
         sendResponse(res,404,false,"Error deleting game",null);
-        
+        console.error(error)
+
     }
 
 }

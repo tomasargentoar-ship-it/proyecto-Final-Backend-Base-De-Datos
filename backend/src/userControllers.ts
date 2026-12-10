@@ -14,17 +14,17 @@ export const registerUser = async (req: Request, res: Response) => {
 
     if(req.body.Email === null || req.body.password === null || req.body.Name === null){
 
-        return sendResponse(res,400,false,"All fields are required",null);
+        return sendResponse(res,204,false,"All fields are required",null);
 
     }    
 
-    if(!/^[a-zA-Z]+$/.test(req.body.Name)){
+    if(!/^[a-zA-Z ]+$/.test(req.body.Name)){
 
         return sendResponse(res,400,false,"Please enter a valid name",null);
 
     }
 
-    if(req.body.Name.length < 3 || req.body.password.length < 6 || req.body.Email.length > 20){
+    if(req.body.Name.length < 3 || req.body.Name.length > 50 || req.body.password.length < 6 || req.body.Email.length > 80){
 
         return sendResponse(res,400,false,"this text is very long",null);
 
@@ -58,6 +58,7 @@ export const registerUser = async (req: Request, res: Response) => {
     catch(error){
 
         sendResponse(res,400,false,"Error creating user",error);
+        console.error(error)
 
     }
 
@@ -98,7 +99,7 @@ export const loginUser = async ( req: Request, res: Response ) => {
 
     if(userExists === false){
 
-        return sendResponse(res,400,false,"invalid credentials",null);
+        return sendResponse(res,404,false,"invalid credentials",null);
 
     }
 
@@ -108,6 +109,7 @@ export const loginUser = async ( req: Request, res: Response ) => {
     catch(error){
 
         sendResponse(res,400,false,"Error logging in user",error);
+        console.error(error)
 
     }
 
