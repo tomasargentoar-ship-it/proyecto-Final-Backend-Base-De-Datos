@@ -1,5 +1,5 @@
 import "../styles/headerAuth.css";
-import Logo from "../assets/logoHeader.webp"
+import Logo from "../assets/logoHeader.webp";
 
 function HeaderAuth(){
 
