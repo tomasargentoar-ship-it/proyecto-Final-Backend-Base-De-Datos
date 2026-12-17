@@ -23,6 +23,7 @@ function headerGame(){
 
     <label>
     <input type="text" placeholder="🔍︎ Search Games..."/>
+    <span></span>
     </label> 
 
     <div className="button">
