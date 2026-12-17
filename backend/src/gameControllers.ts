@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { sendResponse } from "./response";
 import { GameModel } from "./gameModel";
+import { userModel } from "./userModel";
 
 export const postGame = async (req: Request, res: Response) => {
 
@@ -83,7 +84,7 @@ export const deleteGame = async (req: Request, res: Response) => {
         const game =await GameModel.findByIdAndDelete(req.params.id);
 
         sendResponse(res,204,true,"Game is deleted",game);
-
+        
     }
 
     catch(error){

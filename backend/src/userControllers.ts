@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 import { sendResponse } from "./response";
 import { userModel} from "./userModel";
 import jwt from "jsonwebtoken";
+import { GameModel } from "./gameModel";
 
 export const registerUser = async (req: Request, res: Response) => {
     
@@ -113,4 +114,29 @@ export const loginUser = async ( req: Request, res: Response ) => {
 
     }
 
+}
+
+export const userDelete = async (req:Request,res:Response) => {
+
+    try{
+
+    await GameModel.deleteMany({});
+
+    const user =await userModel.findByIdAndDelete(req.params.id);
+
+    if(!user){
+
+    return sendResponse(res,404,false,"User not found",null)
+
+    }
+    
+    sendResponse(res,200,true,"User delete with success",null);
+
+    }
+    catch(error){
+
+    sendResponse(res,500,false,"error date base",error);
+    console.error(error);    
+
+    }
 }
